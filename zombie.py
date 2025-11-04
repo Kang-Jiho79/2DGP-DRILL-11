@@ -29,6 +29,7 @@ class Zombie:
                 Zombie.images[name] = [load_image("./zombie/"+ name + " (%d)" % i + ".png") for i in range(1, 11)]
 
     def __init__(self):
+        self.hp = 2
         self.x, self.y = random.randint(1600-800, 1600), 150
         self.load_images()
         self.frame = random.randint(0, 9)
