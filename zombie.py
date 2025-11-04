@@ -37,7 +37,7 @@ class Zombie:
 
 
     def get_bb(self):
-        return self.x - 100, self.y - 100, self.x + 100, self.y + 100
+        return self.x - (100 - (2-self.hp) * 50), self.y - (100 - (2-self.hp) * 50) , self.x + (100 - (2-self.hp) * 50), self.y + (100 - (2-self.hp) * 50)
 
     def update(self):
         self.frame = (self.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % FRAMES_PER_ACTION
@@ -60,3 +60,9 @@ class Zombie:
     def handle_event(self, event):
         pass
 
+    def handle_collision(self, group, other):
+        if group == 'zombie:ball':
+            self.hp -= 1
+            self.y -= 50
+            if self.hp <= 0:
+                game_world.remove_object(self)
